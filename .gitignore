@@ -1,0 +1,25 @@
+# Build outputs
+build/
+build_*/
+*.o
+*.so
+*.dylib
+
+# Generated binary cases, doses, physics tables, and DICOM outputs
+*.case.bin
+*.dose.bin
+physics*.bin
+*.dcm
+*.phsp
+*.header
+
+# External optional third-party SDK checkouts (e.g. AMD HIPRT)
+third_party/
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.png
+*.csv

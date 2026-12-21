@@ -1,0 +1,42 @@
+# 12 MeV monoenergetic electron beam in a 20 x 20 x 20 cm water phantom.
+# Standard OpenTOPAS parameter syntax.
+
+i:Ts/Seed = 42
+
+s:Ge/World/Material = "G4_AIR"
+d:Ge/World/HLX      = 1.0 m
+d:Ge/World/HLY      = 1.0 m
+d:Ge/World/HLZ      = 1.0 m
+
+# 20 x 20 x 20 cm water phantom scored at 2 mm isotropic resolution (100 x 100 x 100 voxels)
+s:Ge/WaterPhantom/Parent   = "World"
+s:Ge/WaterPhantom/Type     = "TsBox"
+s:Ge/WaterPhantom/Material = "G4_WATER"
+d:Ge/WaterPhantom/HLX      = 10.0 cm
+d:Ge/WaterPhantom/HLY      = 10.0 cm
+d:Ge/WaterPhantom/HLZ      = 10.0 cm
+i:Ge/WaterPhantom/XBins    = 100
+i:Ge/WaterPhantom/YBins    = 100
+i:Ge/WaterPhantom/ZBins    = 100
+d:Ge/WaterPhantom/TransZ   = 10.0 cm
+
+# Parallel 4 x 4 cm electron beam entering the water surface at z = 0 along +Z
+s:Ge/BeamOrigin/Parent = "World"
+s:Ge/BeamOrigin/Type   = "Group"
+d:Ge/BeamOrigin/TransZ = -5.0 cm
+d:Ge/BeamOrigin/RotX   = 0.0 deg
+
+s:So/Electron12MeV/Type                     = "Beam"
+s:So/Electron12MeV/Component                = "BeamOrigin"
+s:So/Electron12MeV/BeamParticle             = "e-"
+d:So/Electron12MeV/BeamEnergy               = 12.0 MeV
+u:So/Electron12MeV/BeamEnergySpread         = 0.0
+s:So/Electron12MeV/BeamPositionDistribution = "Flat"
+s:So/Electron12MeV/BeamPositionCutoffShape  = "Rectangle"
+d:So/Electron12MeV/BeamPositionCutoffX      = 2.0 cm
+d:So/Electron12MeV/BeamPositionCutoffY      = 2.0 cm
+s:So/Electron12MeV/BeamAngularDistribution  = "None"
+i:So/Electron12MeV/NumberOfHistoriesInRun   = 1000000
+
+s:Sc/Dose/Quantity  = "DoseToMedium"
+s:Sc/Dose/Component = "WaterPhantom"

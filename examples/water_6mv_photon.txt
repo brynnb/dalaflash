@@ -1,0 +1,43 @@
+# 6 MV polyenergetic photon beam in a 20 x 20 x 20 cm water phantom.
+# Standard OpenTOPAS parameter syntax.
+
+i:Ts/Seed = 42
+
+s:Ge/World/Material = "G4_AIR"
+d:Ge/World/HLX      = 1.0 m
+d:Ge/World/HLY      = 1.0 m
+d:Ge/World/HLZ      = 1.0 m
+
+# 20 x 20 x 20 cm water phantom scored at 2 mm isotropic resolution (100 x 100 x 100 voxels)
+s:Ge/WaterPhantom/Parent   = "World"
+s:Ge/WaterPhantom/Type     = "TsBox"
+s:Ge/WaterPhantom/Material = "G4_WATER"
+d:Ge/WaterPhantom/HLX      = 10.0 cm
+d:Ge/WaterPhantom/HLY      = 10.0 cm
+d:Ge/WaterPhantom/HLZ      = 10.0 cm
+i:Ge/WaterPhantom/XBins    = 100
+i:Ge/WaterPhantom/YBins    = 100
+i:Ge/WaterPhantom/ZBins    = 100
+d:Ge/WaterPhantom/TransZ   = 10.0 cm
+
+# Beam origin at z = -100 cm (SSD = 100 cm), directed along +Z into the water surface at z = 0
+s:Ge/BeamOrigin/Parent = "World"
+s:Ge/BeamOrigin/Type   = "Group"
+d:Ge/BeamOrigin/TransZ = -100.0 cm
+d:Ge/BeamOrigin/RotX   = 0.0 deg
+
+s:So/Photon6MV/Type                       = "Beam"
+s:So/Photon6MV/Component                  = "BeamOrigin"
+s:So/Photon6MV/BeamParticle               = "gamma"
+s:So/Photon6MV/BeamPositionDistribution   = "Flat"
+s:So/Photon6MV/BeamPositionCutoffShape    = "Rectangle"
+d:So/Photon6MV/BeamPositionCutoffX        = 5.0 cm
+d:So/Photon6MV/BeamPositionCutoffY        = 5.0 cm
+s:So/Photon6MV/BeamAngularDistribution    = "None"
+s:So/Photon6MV/BeamEnergySpectrumType     = "Continuous"
+dv:So/Photon6MV/BeamEnergySpectrumValues  = 12 0.25 0.50 0.75 1.00 1.50 2.00 2.50 3.00 4.00 5.00 5.50 6.00 MeV
+uv:So/Photon6MV/BeamEnergySpectrumWeights = 12 0.12 0.52 0.90 1.00 0.86 0.68 0.52 0.39 0.22 0.10 0.04 0.00
+i:So/Photon6MV/NumberOfHistoriesInRun     = 2000000
+
+s:Sc/Dose/Quantity  = "DoseToMedium"
+s:Sc/Dose/Component = "WaterPhantom"

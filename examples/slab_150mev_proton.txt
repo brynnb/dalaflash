@@ -1,0 +1,63 @@
+# 150 MeV proton pencil beam in a heterogeneous 20 x 20 x 25 cm water
+# phantom with embedded bone-like and lung-like slabs.
+# Standard OpenTOPAS parameter syntax.
+
+i:Ts/Seed = 42
+
+s:Ge/World/Material = "G4_AIR"
+d:Ge/World/HLX      = 1.0 m
+d:Ge/World/HLY      = 1.0 m
+d:Ge/World/HLZ      = 1.0 m
+
+# 20 x 20 x 25 cm water phantom at 2 mm resolution (100 x 100 x 125 voxels, z in [0, 25] cm)
+s:Ge/WaterPhantom/Parent   = "World"
+s:Ge/WaterPhantom/Type     = "TsBox"
+s:Ge/WaterPhantom/Material = "G4_WATER"
+d:Ge/WaterPhantom/HLX      = 10.0 cm
+d:Ge/WaterPhantom/HLY      = 10.0 cm
+d:Ge/WaterPhantom/HLZ      = 12.5 cm
+i:Ge/WaterPhantom/XBins    = 100
+i:Ge/WaterPhantom/YBins    = 100
+i:Ge/WaterPhantom/ZBins    = 125
+d:Ge/WaterPhantom/TransZ   = 12.5 cm
+
+# 2 cm cortical-bone-density slab spanning z = [4, 6] cm (relative to phantom center at z = 12.5 cm)
+s:Ge/BoneSlab/Parent   = "WaterPhantom"
+s:Ge/BoneSlab/Type     = "TsBox"
+s:Ge/BoneSlab/Material = "SchneiderMat_20"
+d:Ge/BoneSlab/HLX      = 10.0 cm
+d:Ge/BoneSlab/HLY      = 10.0 cm
+d:Ge/BoneSlab/HLZ      = 1.0 cm
+d:Ge/BoneSlab/TransZ   = -7.5 cm
+
+# 3 cm lung-density slab spanning z = [8, 11] cm
+s:Ge/LungSlab/Parent   = "WaterPhantom"
+s:Ge/LungSlab/Type     = "TsBox"
+s:Ge/LungSlab/Material = "SchneiderMat_2"
+d:Ge/LungSlab/HLX      = 10.0 cm
+d:Ge/LungSlab/HLY      = 10.0 cm
+d:Ge/LungSlab/HLZ      = 1.5 cm
+d:Ge/LungSlab/TransZ   = -3.0 cm
+
+# Gaussian pencil beam (sigma = 3 mm) directed along +Z into the phantom face at z = 0
+s:Ge/BeamOrigin/Parent = "World"
+s:Ge/BeamOrigin/Type   = "Group"
+d:Ge/BeamOrigin/TransZ = -10.0 cm
+d:Ge/BeamOrigin/RotX   = 0.0 deg
+
+s:So/Proton150MeV/Type                     = "Beam"
+s:So/Proton150MeV/Component                = "BeamOrigin"
+s:So/Proton150MeV/BeamParticle             = "proton"
+d:So/Proton150MeV/BeamEnergy               = 150.0 MeV
+u:So/Proton150MeV/BeamEnergySpread         = 0.5
+s:So/Proton150MeV/BeamPositionDistribution = "Gaussian"
+s:So/Proton150MeV/BeamPositionCutoffShape  = "Ellipse"
+d:So/Proton150MeV/BeamPositionSpreadX      = 0.3 cm
+d:So/Proton150MeV/BeamPositionSpreadY      = 0.3 cm
+d:So/Proton150MeV/BeamPositionCutoffX      = 2.0 cm
+d:So/Proton150MeV/BeamPositionCutoffY      = 2.0 cm
+s:So/Proton150MeV/BeamAngularDistribution  = "None"
+i:So/Proton150MeV/NumberOfHistoriesInRun   = 1000000
+
+s:Sc/Dose/Quantity  = "DoseToMedium"
+s:Sc/Dose/Component = "WaterPhantom"
